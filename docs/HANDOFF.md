@@ -44,6 +44,8 @@ node tools/stability-smoke.mjs tw-roc-date
 
 ## GitHub 儲存庫、分支、Pages 來源、正式網址與公開清單狀態
 
-- GitHub 儲存庫：`https://github.com/peterkuo/tw-roc-date`（`main` 分支根目錄 Pages，正式網址 `https://peterkuo.github.io/tw-roc-date/`）。
+- GitHub 儲存庫：`https://github.com/peterkuo/tw-roc-date`（公開倉、`main` 分支根目錄 Pages，正式網址 `https://peterkuo.github.io/tw-roc-date/`）。
+- 已推送提交：`119aa337822ab2fcac57506985c9ea2557abcd6d`（`feat: initialize tw-roc-date v001 Beta`），`origin/main` 與本機 `HEAD` 一致。
+- Pages 部署：`gh api` 確認 build `status: built`、deployment `8855982623` `state: success`；另本機環境直連 `peterkuo.github.io:443` 逾時（`UND_ERR_CONNECT_TIMEOUT`），故 `smoke.mjs --url` 與 `catalog.mjs --refresh` 遠端抓取待於可連外環境或實機補驗。
+- 公開目錄投遞：已透過 `publish-app.mjs tw-roc-date --publish --queue` 進入 `webApps` 投遞佇列（`id: 189`、`status: pending`），待公關 `webApps` 視窗執行 `flush` 收錄時標註 `data-region="TW"` 與 `Beta`。
 - **已記錄限制**：因本機 `gh` CLI OAuth 權杖僅含 `gist, read:org, repo` 而無 `workflow` 權限，推送 `.github/workflows/verify.yml` 會遭 GitHub 拒絕，故首版 `main` 暫不收錄 `.github/workflows/verify.yml`；日後若需啟用 Actions CI，可由使用者執行 `gh auth refresh -s workflow` 後補入。
-- 本階段完成並驗收後，透過 `publish-app.mjs tw-roc-date --publish --queue` 投遞至 `webApps` 佇列（待公關視窗 `flush` 時加上 `data-region="TW"` 與 `Beta` 標記）。

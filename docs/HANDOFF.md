@@ -49,3 +49,5 @@ node tools/stability-smoke.mjs tw-roc-date
 - Pages 部署：`gh api` 確認 build `status: built`、deployment `8855982623` `state: success`；另本機環境直連 `peterkuo.github.io:443` 逾時（`UND_ERR_CONNECT_TIMEOUT`），故 `smoke.mjs --url` 與 `catalog.mjs --refresh` 遠端抓取待於可連外環境或實機補驗。
 - 公開目錄投遞：已透過 `publish-app.mjs tw-roc-date --publish --queue` 進入 `webApps` 投遞佇列（`id: 189`、`status: pending`），待公關 `webApps` 視窗執行 `flush` 收錄時標註 `data-region="TW"` 與 `Beta`。
 - **已記錄限制**：因本機 `gh` CLI OAuth 權杖僅含 `gist, read:org, repo` 而無 `workflow` 權限，推送 `.github/workflows/verify.yml` 會遭 GitHub 拒絕，故首版 `main` 暫不收錄 `.github/workflows/verify.yml`；日後若需啟用 Actions CI，可由使用者執行 `gh auth refresh -s workflow` 後補入。
+
+- 2026-12-27 (v002): 依 R105/R154 補齊 `[hidden] { display: none !important; }` / `#toast:not(:popover-open):not(.show)` 防護，`stability-lint` 0 錯誤與 `stability-smoke` 8/8 通過。
